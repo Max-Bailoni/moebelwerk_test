@@ -1,0 +1,26 @@
+{# form to submit a review (only visible if user has not already reviewed the
+product + has bought it) #}
+{% if hasPurchased and not hasReviewed %}
+<div class="form-card review-form">
+    {{ form_start(reviewForm) }}
+
+    {{ form_row(reviewForm.message, {'label': 'Your review'}) }}
+
+    <div class="form-group star-rating">
+        <label>Rating:</label>
+        <div class="stars">
+            {% for i in 5..1 %}
+                <input type="radio" id="star{{ i }}" name="reviewForm[rating]" value="{{ i }}">
+                <label for="star{{ i }}"></label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <button type="submit" class="btn-primary">Submit Review</button>
+    {{ form_end(reviewForm, {'render_rest': false}) }}
+</div>
+{% elseif not hasPurchased %}
+<p class="info-message">You can only review products you have purchased.</p>
+{% elseif hasReviewed %}
+<p class="info-message">You have already reviewed this product.</p>
+{% endif %}

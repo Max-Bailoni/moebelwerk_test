@@ -1,0 +1,162 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Admin Dashboard | Möbelwerk{% endblock %}
+
+{% block body %}
+
+{% include 'admin/partials/navbar.html.twig' %}
+
+<div class="d-flex">
+
+{% include 'admin/partials/sidebar.html.twig' %}
+
+
+  <main class="flex-grow-1 p-4">
+	<div class ="bg-light p-3">
+    	<h1>Hello {{user.firstname}}</h1>
+    </div>
+
+	<div class="container py-4">
+		<h1>Statistics</h1>
+
+		<div
+			class="row g-4">
+			<!-- Totals -->
+			<div class="col-md-3 col-sm-6">
+				<div class="card text-white bg-primary">
+					<div class="card-body">
+						<h5 class="card-title">Users</h5>
+						<p class="card-text fs-3">{{ totalUsers }}</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 col-sm-6">
+				<div class="card text-white bg-success">
+					<div class="card-body">
+						<h5 class="card-title">Orders</h5>
+						<p class="card-text fs-3">{{ totalOrders }}</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 col-sm-6">
+				<div class="card text-white bg-warning">
+					<div class="card-body">
+						<h5 class="card-title">Products</h5>
+						<p class="card-text fs-3">{{ totalProducts }}</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 col-sm-6">
+				<div class="card text-white bg-danger">
+					<div class="card-body">
+						<h5 class="card-title">Total Stock</h5>
+						<p class="card-text fs-3">{{ totalStock }}</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Charts -->
+		<div class="row mt-5 g-4">
+			<div class="col-lg-6 col-md-12">
+				<h3>Orders per Month</h3>
+				<canvas id="ordersChart"></canvas>
+			</div>
+			<div class="col-lg-6 col-md-12">
+				<h3>Sales per Month (€)</h3>
+				<canvas id="salesChart"></canvas>
+			</div>
+		</div>
+
+		<div class="row mt-4 g-4">
+			<div class="col-lg-6 col-md-12">
+				<h3>Top Selling Products</h3>
+				<canvas id="topProductsChart"></canvas>
+			</div>
+			<div class="col-lg-6 col-md-12">
+				<h3>Users Registered per Month</h3>
+				<canvas id="usersChart"></canvas>
+			</div>
+		</div>
+	</div>
+
+</main>
+
+</div>
+
+
+{% include 'admin/partials/footer.html.twig' %}
+
+
+{% endblock %}
+
+{% block javascripts %}
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+	<script>
+		const ordersCtx = document.getElementById('ordersChart').getContext('2d');
+const salesCtx = document.getElementById('salesChart').getContext('2d');
+const topProductsCtx = document.getElementById('topProductsChart').getContext('2d');
+const usersCtx = document.getElementById('usersChart').getContext('2d');
+
+new Chart(ordersCtx, {
+type: 'bar',
+data: {
+labels: {{ orderMonths|json_encode|raw }},
+datasets: [
+{
+label: 'Orders',
+data: {{ orderCounts|json_encode|raw }},
+backgroundColor: 'rgba(54, 162, 235, 0.6)'
+}
+]
+}
+});
+
+new Chart(salesCtx, {
+type: 'line',
+data: {
+labels: {{ salesMonths|json_encode|raw }},
+datasets: [
+{
+label: 'Sales (€)',
+data: {{ salesTotals|json_encode|raw }},
+borderColor: 'rgba(75, 192, 192, 1)',
+fill: false
+}
+]
+}
+});
+
+new Chart(topProductsCtx, {
+type: 'bar',
+data: {
+labels: {{ topProductNames|json_encode|raw }},
+datasets: [
+{
+label: 'Quantity Sold',
+data: {{ topProductCounts|json_encode|raw }},
+backgroundColor: 'rgba(255, 159, 64, 0.6)'
+}
+]
+},
+options: {
+indexAxis: 'y', // horizontal bar chart
+}
+});
+
+new Chart(usersCtx, {
+type: 'bar',
+data: {
+labels: {{ userMonths|json_encode|raw }},
+datasets: [
+{
+label: 'Users',
+data: {{ userCounts|json_encode|raw }},
+backgroundColor: 'rgba(153, 102, 255, 0.6)'
+}
+]
+}
+});
+	</script>
+{% endblock %}

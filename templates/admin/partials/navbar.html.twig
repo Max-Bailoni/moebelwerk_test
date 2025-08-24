@@ -1,0 +1,28 @@
+<nav class="navbar navbar-light bg-light px-3">
+	<div class="container-fluid d-flex align-items-center justify-content-between">
+
+		<button class="btn btn-outline-primary d-md-none me-2" id="burgerButton">☰</button>
+
+		<div class="d-flex align-items-center flex-grow-1">
+			<a href="{{ path('admin_statistics') }}" class="navbar-brand mb-0 h1 me-2">Dashboard</a>
+			<a class="navbar-brand mb-0" href="{{ path('admin_statistics') }}">
+				<img src="{{ asset('images/logo/logo_black.png') }}" alt="Möbelwerk" height="24" style="object-fit: contain;">
+			</a>
+		</div>
+
+		<div class="d-flex align-items-center">
+			<a href="{{ path('app_shop_product_index') }}" class="btn btn-outline-secondary btn-sm me-2">
+				Products
+			</a>
+
+			<a href="{{ path('app_user_profile') }}" class="btn btn-outline-info btn-sm me-2">
+				Profile
+			</a>
+
+			<!-- Logout -->
+			<form method="post" action="{{ path('app_logout') }}">
+				<button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+			</form>
+		</div>
+	</div>
+</nav>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<title>Order Confirmation - Möbelwerk</title>
+		<style>
+			body {
+				font-family: Arial, Helvetica, sans-serif;
+				background-color: #f2f0ec;
+				margin: 0;
+				padding: 0;
+				color: #1e1e1e;
+			}
+
+			.logo {
+				background-color: #d0ff00;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				position: sticky;
+				top: 0;
+			}
+
+			.logo img {
+				margin: 1em;
+				display: inline-block;
+				height: 40px;
+			}
+
+			.email-container {
+				max-width: 600px;
+				margin: 30px auto;
+				background-color: #f2f0ec;
+				border-radius: 8px;
+				overflow: hidden;
+				box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+				padding: 0 15px;
+			}
+
+			.header {
+				background-color: #d0ff00;
+				color: #1e1e1e;
+				padding: 20px;
+				text-align: center;
+			}
+
+			.header h1 {
+				margin: 0;
+				font-size: 24px;
+				letter-spacing: 1px;
+			}
+
+			.content {
+				padding: 30px 0;
+			}
+
+			.content h2 {
+				color: #1e1e1e;
+				font-size: 20px;
+			}
+
+			.content p {
+				font-size: 15px;
+				line-height: 1.6;
+			}
+
+			.footer {
+				background-color: #d0ff00;
+				color: #1e1e1e;
+				text-align: center;
+				font-size: 12px;
+				padding: 15px 20px;
+			}
+
+			.order-summary {
+				margin-top: 20px;
+				border-top: 1px solid #ddd;
+				padding-top: 15px;
+				font-size: 14px;
+			}
+
+			.order-summary table {
+				width: 100%;
+				border-collapse: collapse;
+				min-width: 300px;
+			}
+
+			.order-summary th,
+			.order-summary td {
+				padding: 8px;
+				border-bottom: 1px solid #ddd;
+			}
+
+			.order-summary th {
+				text-align: left;
+			}
+
+			.order-summary td:nth-child(2) {
+				text-align: center;
+			}
+
+			.order-summary td:nth-child(3),
+			.order-summary td:nth-child(4) {
+				text-align: right;
+			}
+
+			/* Hago un wrapper para la tabla que permita scroll horizontal */
+			.order-summary .table-wrapper {
+				overflow-x: auto;
+			}
+
+			a.button {
+				display: inline-block;
+				padding: 12px 25px;
+				background-color: #d0ff00;
+				color: #1e1e1e;
+				text-decoration: none;
+				font-weight: bold;
+				border-radius: 4px;
+				margin-top: 20px;
+			}
+
+			/* Media queries para móviles */
+			@media(max-width: 620px) {
+				.email-container {
+					margin: 10px;
+					max-width: 100%;
+					padding: 0 10px;
+				}
+
+				.header h1 {
+					font-size: 20px;
+					padding: 10px 0;
+				}
+
+				.content {
+					padding: 20px 0;
+				}
+
+				.content h2 {
+					font-size: 18px;
+				}
+
+				.content p {
+					font-size: 14px;
+				}
+
+				.order-summary {
+					font-size: 13px;
+					padding-top: 10px;
+				}
+
+				.order-summary .table-wrapper {
+					overflow-x: auto;
+				}
+
+				.order-summary th,
+				.order-summary td {
+					padding: 6px 4px;
+				}
+
+				a.button {
+					width: 100%;
+					text-align: center;
+					padding: 12px 0;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="email-container">
+			<div class="logo">
+				<img src="cid:logo_cid" alt="Logo"/>
+			</div>
+			<div class="header">
+				<h1>Thank You for Your Order!</h1>
+			</div>
+			<div class="content">
+				<h2>Hello
+					{{ user.firstName }},</h2>
+				<p>We’re happy to confirm that your order has been successfully placed with
+					<strong>Möbelwerk</strong>.</p>
+				<p>Your furniture is already being prepared with care and precision. You'll receive another update once your items are ready to ship.</p>
+
+				{% if order is defined %}
+					<div class="order-summary">
+						<p>
+							<strong>Order Number:</strong>
+							{{ order.id }}</p>
+						<p>
+							<strong>Date:</strong>
+							{{ order.createdAt|date('F j, Y') }}</p>
+
+						<h3>Order Details</h3>
+						<div class="table-wrapper">
+							<table>
+								<thead>
+									<tr>
+										<th>Product</th>
+										<th style="text-align:center;">Quantity</th>
+										<th style="text-align:right;">Price</th>
+										<th style="text-align:right;">Subtotal</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for item in order.orderProducts %}
+										<tr>
+											<td>{{ item.product.name }}</td>
+											<td style="text-align:center;">{{ item.quantity }}</td>
+											<td style="text-align:right;">€{{ item.price|number_format(2, '.', ',') }}</td>
+											<td style="text-align:right;">€{{ (item.price * item.quantity)|number_format(2, '.', ',') }}</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+								<tfoot>
+									{% set subtotal = 0 %}
+									{% for item in order.orderProducts %}
+										{% set subtotal = subtotal + (item.price * item.quantity) %}
+									{% endfor %}
+
+									{% set shipping = subtotal >= 500 ? 0 : 50 %}
+									<tr>
+										<td colspan="3" style="text-align:right;">
+											<strong>Subtotal:</strong>
+										</td>
+										<td style="text-align:right;">€{{ subtotal|number_format(2, '.', ',') }}</td>
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align:right;">
+											<strong>Shipping:</strong>
+										</td>
+										<td style="text-align:right;">
+											{% if shipping == 0 %}Free{% else %}€{{ shipping|number_format(2, '.', ',') }}
+											{% endif %}
+										</td>
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align:right;">
+											<strong>Total:</strong>
+										</td>
+										<td style="text-align:right;">€{{ (subtotal + shipping)|number_format(2, '.', ',') }}</td>
+									</tr>
+								</tfoot>
+							</table>
+						</div>
+					</div>
+				{% endif %}
+
+				<a href="https://your-domain.com/account/orders" class="button">View Your Order</a>
+			</div>
+			<div class="footer">
+				&copy;
+				{{ "now"|date("Y") }}
+				Möbelwerk. All rights reserved.<br/>
+				Möbelwerk GmbH – Inspired Austrian Design<br/>
+				<a href="https://your-domain.com" style="color: #777;">www.moebelwerk.com</a>
+			</div>
+		</div>
+	</body>
+</html>

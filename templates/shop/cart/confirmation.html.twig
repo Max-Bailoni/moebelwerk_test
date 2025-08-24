@@ -1,0 +1,29 @@
+{# confirmation of order #}
+{% extends 'shop/base.html.twig' %} 
+
+{% block title %}Order confirmation | Möbelwerk {% endblock %}
+
+{% block body %}
+{% include 'shop/partials/navbar.html.twig' %}
+
+{% for label, messages in app.flashes %}
+    {% if label != 'success' %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endfor %}
+
+
+<div
+    class="cart-container">
+    <h1>Thank you for your purchase</h1>
+    <p>Your order has been placed and is being processed.<br>
+    In the meantime you can browse<a href="{{ path('app_shop') }}" class ="text-link-sm">here</a>through our collection for even more inspiration.</p>
+</div>
+
+{% include 'shop/partials/footer.html.twig' %}
+
+{% endblock %}

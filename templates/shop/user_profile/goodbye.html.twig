@@ -1,0 +1,35 @@
+{% extends 'shop/base.html.twig' %}
+
+{% block title %}Goodbye | Möbelwerk
+{% endblock %}
+
+{% block body %}
+
+	<nav class="nav-auth">
+		<img src="{{ asset('images/logo/logo_black.png') }}" alt="logo_black">
+	</nav>
+
+	<div class="container text-center mt-5">
+		<h1>Goodbye</h1>
+		<p>Thank you, that you were part of our community.
+		</p>
+		<p>Your account and your data have been deleted successfully</p>
+		<p>It would be great to see you again</p>
+	</div>
+	<div class="mt-5 mb-5 text-center">
+		<a href="{{ path('app_register') }}" class="btn-conversion">Create a new account</a>
+	</div>
+
+	<footer class="footer-login">
+		<div class="footer-content">
+			<p>&copy;
+				{{ "now"|date("Y") }}
+				Möbelwerk. All rights reserved.</p>
+			<nav class="footer-links">
+				<a class="text-link-sm" href="">imprint</a>
+				<a class="text-link-sm" href="">privacy policy</a>
+				<a class="text-link-sm" href="">contact</a>
+			</nav>
+		</div>
+	</footer>
+{% endblock %}

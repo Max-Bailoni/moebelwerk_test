@@ -1,0 +1,66 @@
+<div class="d-flex">
+  <!-- Sidebar -->
+  <nav class="sidebar bg-light p-3" id="sidebar">
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link fw-bold" href="{{ path('admin_statistics') }}">Start</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold" href="#"><i class="bi bi-lamp"></i>  |  Products</a>
+        <ul class="nav flex-column submenu">
+          <li><a class="nav-link" href="{{ path('app_product_index') }}">Existing products</a></li>
+          <li><a class="nav-link" href="{{ path('app_product_new') }}">Add new product</a></li>
+          <li>
+            <a class="nav-link fw-bold" href="#">Category</a>
+            <ul class="nav flex-column submenu">
+              <li><a class="nav-link" href="{{ path('app_category_index') }}">Existing categories</a></li>
+              <li><a class="nav-link" href="{{ path('app_category_new') }}">Add new category</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="nav-link fw-bold" href="#">Material</a>
+            <ul class="nav flex-column submenu">
+              <li><a class="nav-link" href="{{ path('app_material_index') }}">Existing materials</a></li>
+              <li><a class="nav-link" href="{{ path('app_material_new') }}">Add new material</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold" href="#"><i class="bi bi-percent"></i>  |  Discounts</a>
+        <ul class="nav flex-column submenu">
+          <li><a class="nav-link" href="{{ path('app_discount_index') }}">Existing discounts</a></li>
+          <li><a class="nav-link" href="{{ path('app_discount_new') }}">Add new discount</a></li>
+        </ul>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold" href="#"><i class="bi bi-chat-left-text"></i>  |  Reviews</a>
+        <ul class="nav flex-column submenu">
+          <li><a class="nav-link" href="{{ path('app_review_index') }}">Existing reviews</a></li>
+        </ul> 
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold" href="#"><i class="bi bi-question-circle"></i></i>  |  Questions</a>
+        <ul class="nav flex-column submenu">
+          <li><a class="nav-link" href="{{ path('admin_questions_list') }}">Existing questions</a></li>
+        </ul> 
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold" href="#"><i class="bi bi-person"></i>  |  Users</a>
+        <ul class="nav flex-column submenu">
+          <li><a class="nav-link" href="{{ path('app_user_index') }}">Existing users</a></li>
+          {# <li><a class="nav-link" href="{{ path('app_user_new') }}">Add a new user</a></li> #}
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<script>
+  const burgerButton = document.getElementById('burgerButton');
+  const sidebar = document.getElementById('sidebar');
+
+  burgerButton.addEventListener('click', () => {
+    sidebar.classList.toggle('show');
+  });
+</script>

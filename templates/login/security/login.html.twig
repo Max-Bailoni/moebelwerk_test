@@ -1,0 +1,96 @@
+{% extends 'login/base.html.twig' %}
+
+{% block title %}Log in | Möbelwerk{% endblock %}
+
+{% block body %}
+
+{% include 'login/partials/login_navbar.html.twig' %}
+
+<div class="grid-auth">
+
+    
+
+    <!-- LEFT SIDE: IMAGE -->
+    <div class="grid-auth-item image-section"></div>
+
+    <!-- RIGHT SIDE: LOGIN FORM -->
+    <div class="grid-auth-item form-section">
+
+    <!-- displaying Flash-Messages of the type 'note'  -->
+{% for message in app.flashes('note') %}
+    <div class="alert alert-warning">
+        {{ message }}
+    </div>
+{% endfor %}
+
+
+    {# === GLOBAL ALERT NUR FÜR GEBANNTE USER === #}
+    {% if error and 'banned' in error.messageKey|lower %}
+        <div class="alert alert-danger">
+            {{ error.messageKey }}
+        </div>
+    {% endif %}
+
+    <!-- Conent RIGHT SIDE: LOGIN FORM -->
+        <h1>Log in to Möbelwerk</h1>
+        <p>Access your account to explore exclusive pieces of handcrafted furniture and home accessoires curated just for you.</p>
+
+        {% set loginHasError = error is defined and error and 'invalid credentials' in error.messageKey|lower %}
+
+        <form method="post" novalidate>
+            {# === Field-error only when invalid credentials  === #}
+            {% if loginHasError %}
+                <div class="error-message">
+                    Your email or password was incorrect. Please try again.
+                </div>
+            {% endif %}
+
+            <div class="form-group {% if loginHasError %}has-error{% endif %}">
+                <label for="username" class="{% if loginHasError %}label-error{% endif %}">email</label>
+                <input
+                    class="form-input {% if loginHasError %}is-invalid{% endif %}"
+                    type="email"
+                    value="{{ last_username }}"
+                    name="_username"
+                    id="username"
+                    autocomplete="email"
+                    autofocus
+                />
+            </div>
+
+            <div class="form-group {% if loginHasError %}has-error{% endif %}">
+                <label for="password" class="{% if loginHasError %}label-error{% endif %}">password</label>
+                <input
+                    class="form-input {% if loginHasError %}is-invalid{% endif %}"
+                    type="password"
+                    name="_password"
+                    id="password"
+                    autocomplete="current-password"
+                />
+            </div>
+
+            <input
+                type="hidden"
+                name="_csrf_token"
+                data-controller="csrf-protection"
+                value="{{ csrf_token('authenticate') }}"
+            />
+
+            <div class="mt-4">
+                <button class="btn-auth" type="submit">
+                    Login now
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-4">
+            <div>Not a member yet?</div>
+            <a href="{{ path('app_register') }}" class="text-link">Sign up now</a>
+        </div>
+    
+    </div>
+</div>
+
+{% include 'login/partials/login_footer.html.twig' %}
+
+{% endblock %}

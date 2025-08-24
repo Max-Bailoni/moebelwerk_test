@@ -1,0 +1,356 @@
+/* ---- BASIC Colors ---- */
+:root {
+    --primary: #6c63ff; /* electric indigo */
+    --accent: #d0ff00; /* acid lime */
+    --contrast: #c87f8b; /* dusty rose:  */
+    --neutral: #f2f0ec; /* warm stone: used primarly for background */
+    --neutral-alt: #e4e2dd; /* ash mist: used primarly for background */
+    --dark: #1e1e1e; /* charcoal graphite: used for text and shadow */
+}
+
+/* ---- BASIC Font ---- */
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url("/fonts/hanken-grotesk/HankenGrotesk-VariableFont_wght.ttf")
+        format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url("/fonts/hanken-grotesk/HankenGrotesk-Italic-VariableFont_wght.ttf")
+        format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* ---- BASIC Body ---- */
+body {
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: 300;
+    color: var(--dark);
+    background-color: var(--neutral);
+}
+
+/* ---- BASIC Text ---- */
+
+h1 {
+    font-size: 200%;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 1em 0 0.8em 0;
+}
+
+/* ---- BASICS Buttons ---- */
+
+/* BTN-CONVERSION 
+> primary use: leads user to conversion = buying products; but can also be used for other important actions e.g. contacting the company, newsletter subcription */
+
+/* Button with rounded shape, shadow, and space for a left arrow */
+/* Includes smooth transitions and hidden overflow for effects */
+.btn-conversion {
+    text-decoration: none;
+    margin: 1em;
+    padding: 8px 28px 8px 35px; /* extra left padding for the arrow */
+    text-transform: uppercase;
+    color: var(--neutral-alt);
+    background-color: var(--primary);
+    border: none;
+    border-radius: 30px;
+    box-shadow: 5px 5px 9px -6px var(--dark);
+    cursor: pointer;
+    position: relative; /* positioning context for the arrow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden; /* hides anything outside the button */
+}
+
+/* Left arrow, initially hidden and slightly shifted left */
+.btn-conversion::before {
+    content: "→";
+    font-weight: 400;
+    font-size: 0.8rem; /* smaller arrow size */
+    color: var(--neutral-alt);
+    position: absolute;
+    left: 20px; /* fixed distance from left edge */
+    top: 50%; /* vertically center */
+    transform: translateY(-50%) translateX(-8px); /* shifted left and centered */
+    opacity: 0; /* hidden */
+    transition: opacity 0.3s ease, transform 0.3s ease; /* smooth fade and slide */
+    pointer-events: none; /* doesn't interfere with clicks */
+}
+
+/* Show arrow and move it slightly right on hover */
+.btn-conversion:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(-2px);
+}
+
+/* Press effect: slightly shrink button and soften shadow */
+.btn-conversion:active {
+    transform: scale(0.97);
+    box-shadow: 3px 3px 6px -4px var(--dark);
+}
+
+/* BTN AUTHENTICATION 
+> primary use: leading user/admin to login/register or editing */
+
+/* Styled button with rounded shape, shadow, and smooth scaling on interaction */
+.btn-auth {
+    text-decoration: none;
+    margin: 1em;
+    padding: 8px 24px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--dark);
+    background-color: var(--accent);
+    border: none;
+    border-radius: 30px;
+    box-shadow: 5px 5px 9px -6px var(--dark);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect: reduce opacity slightly, enlarge button and intensify shadow */
+.btn-auth:hover {
+    opacity: 0.85;
+    box-shadow: 7px 7px 12px -4px var(--dark);
+    transform: scale(1.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+/* Active (pressed) effect: shrink button and soften shadow */
+.btn-auth:active {
+    transform: scale(0.97);
+    box-shadow: 3px 3px 6px -4px var(--dark);
+}
+
+/* BTN AUTHENTICATION DANGER
+> primary use: leading user/admin to login/register or editing */
+
+/* Styled button with rounded shape, shadow, and smooth scaling on interaction */
+.btn-auth-danger {
+    text-decoration: none;
+    margin: 1em;
+    padding: 8px 24px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--dark);
+    background-color: var(--contrast);
+    border: none;
+    border-radius: 30px;
+    box-shadow: 5px 5px 9px -6px var(--dark);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect: reduce opacity slightly, enlarge button and intensify shadow */
+/* .btn-auth-danger:hover {
+    opacity: 0.85;
+    box-shadow: 7px 7px 12px -4px var(--dark);
+    transform: scale(1.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+} */
+
+/* Active (pressed) effect: shrink button and soften shadow */
+.btn-auth-danger:active {
+    transform: scale(0.97);
+    box-shadow: 3px 3px 6px -4px var(--dark);
+}
+
+/* BTN INFO 
+> primary use: leading user to more information about products but could also be used to lead the user to other ontop-information */
+
+/* Basic styled button with rounded edges, shadow, and smooth transitions */
+.btn-info {
+    text-decoration: none;
+    margin: 1em;
+    padding: 8px 24px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--dark);
+    background-color: var(--neutral-alt);
+    border: 1px solid var(--dark);
+    border-radius: 30px;
+    box-shadow: 5px 5px 9px -6px var(--dark);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect: slightly reduce opacity, enlarge and intensify shadow */
+.btn-info:hover {
+    opacity: 0.85;
+    box-shadow: 7px 7px 12px -4px var(--dark);
+    transform: scale(1.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+/* Active (pressed) effect: shrink button and soften shadow */
+.btn-info:active {
+    transform: scale(0.97);
+    box-shadow: 3px 3px 6px -4px var(--dark);
+}
+
+/* TEXT-LINK 
+> primary use: leading user to more information which is "less" important  */
+.text-link {
+    position: relative;
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    padding-left: 18px; /* space for the arrow */
+    transition: color 0.3s ease;
+    display: inline-block; /* natural width */
+}
+
+/* arrow on the left – always visible, slightly transparent */
+.text-link::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--dark);
+    opacity: 0.5; /* slightly transparent */
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+/* arrow becomes fully visible on hover/focus/active */
+.text-link:hover::before,
+.text-link:focus::before,
+.text-link:active::before {
+    opacity: 1;
+}
+
+/* underline – always visible, faint, spanning full width under arrow and text */
+.text-link::after {
+    content: "";
+    position: absolute;
+    left: 0; /* start at the very left, under arrow */
+    bottom: -2px;
+    width: 100%; /* full width under arrow + text */
+    height: 1.5px;
+    background-color: var(--dark);
+    opacity: 0.3;
+    transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+/* underline becomes thicker and more opaque on hover/focus */
+.text-link:hover::after,
+.text-link:focus::after {
+    opacity: 1;
+    height: 2px;
+}
+
+/* active state – even thicker underline */
+.text-link:active::after {
+    opacity: 1;
+    height: 2.5px;
+}
+
+/* TEXT-LINK SMALL
+> primary use: links in footer  */
+.text-link-sm {
+    color: var(--primary);
+    margin: 0 0.5em;
+    text-decoration: none;
+}
+
+.text-link-sm:hover {
+    text-decoration: underline;
+}
+
+/* ---- BASIC FORMFIELDS ---- */
+
+./* ---- BASIC FORMFIELDS ---- */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0.5em;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.form-group label {
+    margin: 0.4em 0 0.2em 0;
+    text-align: left !important;
+    display: block;
+    width: 100%;
+}
+
+.form-input {
+    appearance: none;
+    background-color: var(--neutral);
+    margin: 0 0 0.2em 0;
+    padding-bottom: 0.5em;
+    border: none;
+    border-bottom: 1px solid var(--dark);
+    width: 100%;
+    height: 30px;
+    box-sizing: border-box;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.5em;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+}
+
+.form-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin-top: 0.3em;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* error messages */
+.has-error label {
+    color: var(--contrast);
+}
+.has-error input {
+    border-color: var(--contrast);
+    color: var(--contrast);
+}
+
+.form-control.is-invalid {
+    border-color: var(--contrast);
+}
+
+.error-message {
+    color: var(--contrast);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    text-align: left !important;
+    font-weight: 500;
+}
+
+.error-message ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.error-message li {
+    margin: 0;
+}

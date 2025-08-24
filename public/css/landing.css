@@ -1,0 +1,138 @@
+:root {
+    --primary: #6c63ff; /* electric indigo */
+    --accent: #d0ff00; /* acid lime */
+    --contrast: #c87f8b; /* dusty rose:  */
+    --neutral: #f2f0ec; /* warm stone: used primarly for background */
+    --neutral-alt: #e4e2dd; /* ash mist: used primarly for background */
+    --dark: #1e1e1e; /* charcoal graphite: used for text and shadow */
+}
+
+.infobar {
+    background-color: var(--primary) !important;
+}
+
+.nav-shop {
+    background-color: var(--neutral) !important;
+}
+
+
+body {
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: 300;
+    color: var(--dark);
+    background-color: var(--neutral);
+}
+
+/* Utility background */
+.mw-bg-accent {
+    background-color: #d0ff00 !important;
+}
+.bg-neutral-alt {
+    background-color: var(--neutral-alt) !important;
+}
+.bg-neutral {
+    background-color: var(--neutral) !important;
+}
+
+.salebar {
+    background-color: var(--accent); 
+}
+
+/* Hero section */
+.hero-section {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-caption, .hero-section .btn {
+    z-index: 1;
+    max-width: 30rem;
+}
+/* Conversion button */
+.btn-conversion {
+    background-color: var(--primary);
+    color: var(--neutral-alt);
+    text-transform: uppercase;
+    border: none;
+    border-radius: 30px;
+    padding: 0.6rem 1.8rem;
+    font-weight: 500;
+    box-shadow: 5px 5px 9px -6px var(--dark);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.btn-conversion:hover {
+    transform: scale(1.03);
+    box-shadow: 7px 7px 12px -4px var(--dark);
+    opacity: 0.9;
+}
+
+.btn-conversion::before {
+    content: "→";
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%) translateX(-8px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.btn-conversion:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+.btn-accent {
+	background-color: var(--accent); /* Gelb */
+	color: #000;
+	font-weight: 500;
+	border: none;
+}
+
+.btn-accent:hover {
+	background-color: #c0e600;
+	color: #000;
+}
+
+.btn-primary {
+	background-color: var(--primary); /* Blau */
+	color: #fff;
+	font-weight: 500;
+	border: none;
+}
+
+.btn-primary:hover {
+	background-color: #5850d9;
+	color: #fff;
+}
+
+/* Lead Paragraph */
+.lead {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+@media (min-width: 768px) {
+    .display-5 {
+        font-size: 3rem;
+    }
+    .lead {
+        font-size: 1.35rem;
+    }
+}
+
+footer {
+    padding-top: 3rem;
+}
+

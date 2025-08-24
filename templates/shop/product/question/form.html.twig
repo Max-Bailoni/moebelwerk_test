@@ -1,0 +1,10 @@
+{# form to submit questions #}
+
+<div class="form-card question-form">
+	{{ form_start(questionForm) }}
+
+	{{ form_row(questionForm.message, {'label': 'Your question'}) }}
+
+	<button type="submit" class="btn-primary">Ask your question</button>
+	{{ form_end(questionForm) }}
+</div>

@@ -1,0 +1,41 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Edit products | Admin Dashboard | Möbelwerk{% endblock %}
+
+{% block body %}
+
+{% include 'admin/partials/navbar.html.twig' %}
+
+<div class="d-flex">
+
+{% include 'admin/partials/sidebar.html.twig' %}
+
+<main class="flex-grow-1 p-4">
+
+<div class="container py-4">
+<h1>Answer Question</h1>
+
+<a class="btn btn-outline-secondary btn-sm mb-5" href="{{ path('admin_questions_list') }}">Back to list</a>
+
+<p><strong>Question:</strong> {{ question.message }}</p>
+
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{{ form_start(form) }}
+{{ form_row(form.answer) }}
+<button class="btn btn-success"type="submit">Save Answer</button>
+{{ form_end(form) }}
+
+
+
+</div>
+
+</main>
+
+</div>
+
+
+{% include 'admin/partials/footer.html.twig' %}
+
+{% endblock %}
+

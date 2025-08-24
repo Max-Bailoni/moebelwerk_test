@@ -1,0 +1,98 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Products | Admin Dashboard | Möbelwerk
+{% endblock %}
+
+
+{% block body %}
+
+	{% include 'admin/partials/navbar.html.twig' %}
+
+	<div class="d-flex">
+
+		{% include 'admin/partials/sidebar.html.twig' %}
+
+		<main class="flex-grow-1 p-4">
+
+			<div class="container py-4">
+
+				<h1>Products</h1>
+
+				{# <div class="container mb-5">
+																	{% if is_granted("ROLE_ADMIN") %}
+																		<a class="btn btn-success" href="{{ path('app_product_new') }}">Add new product</a>
+																	{% endif %}
+																	</div> #}
+
+				<table class="table">
+					<thead>
+						<tr>
+							{# <th>Image</th> #}
+							<th>id</th>
+							<th>Name</th>
+							{# <th>Color</th> #}
+							<th>Description</th>
+							<th>Price</th>
+							<th>Stock</th>
+							{# <th>Width</th>
+																																<th>Depth</th>
+																																<th>Height</th> #}
+							<th>Product visibility</th>
+							<th>Created at</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for product in products %}
+							<tr>
+								{# <td>
+																																						{% if product.image %}
+																																							<img src="{{ asset('images/product/' ~ product.image) }}" alt="{{ product.name }}" style="max-width: 80px; max-height: 80px;"/>
+																																						{% else %}
+																																							No image
+																																						{% endif %}
+																																					</td> #}
+								<td>{{ product.id }}</td>
+								<td>{{ product.name }}</td>
+								{# <td>{{ product.color.value }}</td> #}
+								<td>{{ product.description }}</td>
+								<td>{{ product.price|number_format(2, '.', ',') }}&nbsp;€</td>
+								<td>{{ product.stock }}</td>
+								{# <td>{{ product.width }}</td>
+																																					<td>{{ product.depth }}</td>
+																																					<td>{{ product.height }}</td> #}
+								<td>{{ product.available ? "Visible in shop" : "Not visible in shop" }}</td>
+
+								<td>
+									{{ product.createdAt ? product.createdAt|date('Y-m-d H:i:s') : '' }}
+								</td>
+								<td>
+									<div class="d-grid gap-2">
+										<a class="btn btn-success btn-sm" href="{{ path('app_product_show', { id: product.id }) }}">details</a>
+										{% if is_granted("ROLE_ADMIN") %}
+											<a class="btn btn-warning btn-sm" href="{{ path('app_product_edit', { id: product.id }) }}">edit</a>
+										{% endif %}
+										{{ include("admin/product/_delete_form.html.twig") }}
+									</div>
+								</td>
+							</tr>
+						{% else %}
+							<tr>
+								<td colspan="13">no records found</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+
+
+			</div>
+
+		</main>
+
+	</div>
+
+
+	{% include 'admin/partials/footer.html.twig' %}
+
+
+{% endblock %}

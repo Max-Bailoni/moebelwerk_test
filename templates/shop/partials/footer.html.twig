@@ -1,0 +1,25 @@
+{# footer for shop area #}
+<footer class="site-footer">
+	<div class="footer-container">
+		<nav class="footer-links">
+			<a href="#">Imprint</a>
+			<a href="#">Privacy Policy</a>
+			<a href="{{ path('app_contact') }}">Contact</a>
+		</nav>
+
+		<div class="footer-center">
+			<div class="footer-social">
+				<i class="bi bi-instagram"></i>
+				<i class="bi bi-pinterest"></i>
+				<i class="bi bi-facebook"></i>
+			</div>
+			<p class="footer-copyright">©
+				{{ "now"|date("Y") }}
+				Möbelwerk. All rights reserved.</p>
+		</div>
+
+		<div class="footer-logo">
+			<img src="{{ asset('images/logo/logo_lime.svg') }}" alt="Möbelwerk Logo" height="40"/>
+		</div>
+	</div>
+</footer>

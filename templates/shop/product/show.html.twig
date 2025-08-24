@@ -1,0 +1,162 @@
+{# product detail page with image, description, price and add to cart + reviews
+and questions #}
+{% extends 'shop/base.html.twig' %}
+
+{% block title %}Welcome to Möbelwerk
+{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="{{ asset('css/shared.css') }}">
+	<link rel="stylesheet" href="{{ asset('css/shop.css') }}?v=123">
+{% endblock %}
+
+
+{% block body %}
+
+	{% include 'shop/partials/infobar.html.twig' %}
+	{% if is_granted('ROLE_ADMIN') %}
+		{% include 'admin/partials/navbar.html.twig' %}
+	{% else %}
+		{% include 'shop/partials/navbar.html.twig' %}
+	{% endif %}
+
+	<div class="container">
+		<a href="{{ path('app_shop_product_index') }}" class="back-link">
+			← View All Products
+		</a>
+
+		<div class="product-detail-container">
+
+			<div>
+				<img src="{{ asset('images/product/' ~ product.image) }}" alt="{{ product.name }}" class="product-image">
+			</div>
+
+
+			<div class="product-info-block">
+				<h1 class="product-name">{{ product.name }}</h1>
+				<p class="product-description">{{ product.description }}</p>
+				<p class="product-color">Material:
+					{{ product.color.value }}</p>
+				<div class="product-dimensions">
+					Height:
+					{{ product.height }}
+					cm
+					<br>
+					Width:
+					{{ product.width }}
+					cm
+					<br>
+					Depth:
+					{{ product.depth }}
+					cm
+				</div>
+				<div class="product-actions">
+					<div class="product-price">{{ product.price|number_format(2, ',', '.') }}
+						EUR</div>
+
+					<div class="stock-status">
+						{% if product.stock > 0 %}
+							<span class="stock-dot green"></span>
+							<span>in Stock</span>
+						{% else %}
+							<span class="stock-dot red"></span>
+							<span>currently out of Stock</span>
+						{% endif %}
+					</div>
+
+					{% if not is_granted('ROLE_ADMIN') %}
+						<div class="cart-actions">
+							<div class="quantity-control">
+								<form action="{{ path('cart_decrease', {id: product.id}) }}" method="post" style="display:inline;">
+									<button type="button" id="decreaseQty">-</button>
+								</form>
+								<span id="productQty">{{ currentQty is defined ? currentQty : 1 }}</span>
+
+								<form action="{{ path('cart_increase', {id: product.id}) }}" method="post" style="display:inline;">
+									<button type="button" id="increaseQty">+</button>
+								</form>
+
+							</div>
+							<form action="{{ path('cart_add', {id: product.id}) }}" method="post" style="display:inline;">
+								<input type="hidden" name="quantity" id="quantityInput" value="{{ currentQty is defined ? currentQty : 1 }}">
+								<button id="addToCartBtn" data-product-id="{{ product.id }}" class="add-to-cart-btn">
+									Add to Cart
+								</button>
+							</form>
+						</div>
+					{% endif %}
+				</div>
+			</div>
+
+
+			<h5 class="rQMargin">Reviews & Questions</h5>
+			<div>
+				{% include 'shop/product/review/list.html.twig' with { reviews: reviews } %}
+				{% include 'shop/product/question/list.html.twig' with { questions: questions } %}
+			</div>
+			<div class="forms-wrapper">
+				{% include 'shop/product/review/form.html.twig' with { product: product } %}
+				{% include 'shop/product/question/form.html.twig' with { product: product } %}
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+const decreaseBtn = document.getElementById("decreaseQty");
+const increaseBtn = document.getElementById("increaseQty");
+const qtyDisplay = document.getElementById("productQty");
+const quantityInput = document.getElementById("quantityInput");
+const addToCartForm = quantityInput.closest('form');
+const cartQuantityBadge = document.querySelector('.cart-quantity-badge');
+
+let quantity = parseInt(qtyDisplay.innerText) || 1;
+
+function updateQuantityDisplay() {
+qtyDisplay.innerText = quantity;
+quantityInput.value = quantity;
+}
+
+
+decreaseBtn.addEventListener("click", function () {
+if (quantity > 1) {
+quantity--;
+updateQuantityDisplay();
+}
+});
+
+increaseBtn.addEventListener("click", function () {
+quantity++;
+updateQuantityDisplay();
+});
+
+
+addToCartForm.addEventListener('submit', function (e) {
+e.preventDefault();
+
+fetch(this.action, {
+method: 'POST',
+headers: {
+"X-Requested-With": "XMLHttpRequest",
+"Content-Type": "application/x-www-form-urlencoded"
+},
+body: new URLSearchParams(new FormData(this))
+}).then(res => res.json()).then(data => {
+if (data.success) {
+if (cartQuantityBadge && data.totalQuantity !== undefined) {
+cartQuantityBadge.innerText = data.totalQuantity;
+cartQuantityBadge.style.display = 'inline-block';
+}
+
+quantity = 1;
+updateQuantityDisplay();
+} else {
+console.error(data.error || 'Error al agregar al carrito');
+}
+}).catch(err => console.error(err));
+});
+});
+</script>
+
+{% include 'shop/partials/footer.html.twig' %}{% endblock %}

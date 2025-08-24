@@ -1,0 +1,108 @@
+{% extends "shop/base.html.twig" %}
+
+{% block title %}Contact us | Möbelwerk{% endblock %}
+
+{% block body %}
+
+{% include 'shop/partials/navbar.html.twig' %}
+
+<div class="page-content">
+
+  <section>
+    <h1>Let's get in touch</h1>
+
+    <p>Nestled in the heart of the Salzkammergut, our workshop and showroom are where timeless design meets Austrian craftsmanship. Whether you have a question, a custom idea, or simply want to visit us in person — we’d love to hear from you.</p>
+  </section>
+
+  <section class="contact-section">
+
+    <div class="contact-item">
+      <div class="contact-icon"><i class="bi bi-envelope-at"></i></div>
+      <div class="contact-info">
+        <span>Send us an email</span><br>
+        <a class="text-link-sm" href="mailto:contact@möbelwerk.at?subject=Showroom%20Inquiry&body=Hello%20Möbelwerk%2C">contact@möbelwerk.at</a>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+      <div class="contact-info">
+        <span>Give us a call</span><br>
+        <a class="text-link-sm" href="tel:+436601234567">+43 660 123 45 67</a>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+      <div class="contact-info">
+        <span>Visit us in our Möbelwerk Showroom</span><br>
+        Alte Mühle 7<br>
+        4810 Gmunden<br>
+        Austria<br><br>
+        <span>Opening Hours</span><br>
+        Monday: closed<br>
+        Tuesday – Friday: 10:00 AM – 6:00 PM<br>
+        Saturday: 10:00 AM – 2:00 PM<br>
+        Sunday & public holidays: closed<br>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+{# Google Maps card #}
+<div class="map-container">
+  <div id="map" class="map-frame"></div>
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    const script = document.createElement('script');
+    script.src = "https://maps.googleapis.com/maps/api/js?key={{ google_api_key }}";
+    script.onload = () => {
+      const el = document.getElementById("map");
+      if (!el) return;
+
+      const position = { lat: 47.868772, lng: 13.840345 };
+      const map = new google.maps.Map(el, {
+        zoom: 15,
+        center: position,
+        mapTypeId: 'roadmap'
+        // mapId: "d1a0fc8b9febaeded7ca83a0" // optional – kann hier wieder rein
+      });
+
+      new google.maps.Marker({
+        position,
+        map,
+        title: "Möbelwerk"
+      });
+    };
+
+    document.head.appendChild(script);
+  });
+</script>
+
+
+  {# {% set markers = [
+        {
+            position: [47.868772, 13.840345],
+            title: 'Möbelwerk',
+            infoWindow: { content: 'Welcome to our <b>Möbelwerk Showroom</b>' }
+        }
+    ] %}
+
+  {{ ux_map(
+        center: [47.9167, 13.8000],
+        zoom: 15,
+        markers: markers,
+        attributes: {
+            class: 'foo',
+            style: 'height: 400px; width: 600px; margin-block: 10vh;',
+        }
+    ) }}  #}
+
+
+{% include 'shop/partials/footer.html.twig' %}
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'shop/base.html.twig' %}
+
+{% block title %}Welcome to Möbelwerk
+{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="{{ asset('css/shared.css') }}">
+	<link rel="stylesheet" href="{{ asset('css/shop.css') }}?v=123">
+{% endblock %}
+
+
+{% block body %}
+
+	{% include 'shop/partials/infobar.html.twig' %}
+
+	{% include 'shop/partials/navbar.html.twig' %}
+
+
+	<section class="position-relative hero-section mt-0">
+		<img src="{{ asset('images/layout/HeroPicture_Chair.jpg') }}" alt="Hero Image" class="w-100 h-100 object-fit-cover hero-image">
+
+
+		<div class="position-absolute bottom-0 start-0 p-5">
+			<a href="{{ path('app_shop_product_index') }}" id="HeroBtn" class="btn btn-conversion">Shop Now</a>
+		</div>
+
+
+		<div class="position-absolute bottom-0 end-0 p-5 text-start text-white hero-caption">
+			<h1 class="display-5 fw-bold text-capitalize">Modern Alpine Woodcraft</h1>
+			<p class="lead mb-0">
+				Handcrafted in Austria.<br>
+				Shaped by tradition and designed for modern living.
+			</p>
+		</div>
+	</section>
+
+	{% include 'shop/partials/salebar.html.twig' %}
+
+
+	<section class="container mt-4 mb-5">
+		<div class="row align-items-center">
+			<div class="col-md-8 gap-1">
+				<div class="mx-auto my-1" style="max-width: 720px;">
+					<p class="landing-text-primary fw-light">
+						Möbelwerk creates honest furniture rooted in the natural beauty of the Salzkammergut region. Our designs are guided by calm simplicity and long-lasting quality — for homes that value warmth, clarity, and authenticity.
+					</p>
+					<div class="text-center mt-5">
+						<a href="{{ path('app_shop_product_index') }}" class="btn btn-conversion">Discover Our Collection</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<img src="{{ asset('images/layout/Landing_Chair.jpg') }}" alt="Furniture Scene" class="img-fluid shadow">
+			</div>
+		</div>
+	</section>
+
+
+	<section class="text-center bg-neutral-alt py-5">
+		<div class="container">
+			<div class="mx-auto" style="max-width: 60%;">
+				<h5 class="mb-4 text-uppercase">Designed for Everyday Living</h5>
+				<p class="mb-3" style="text-align: justify;">
+					From dining tables and benches to sideboards and bed frames — Möbelwerk offers furniture that balances simplicity with soul. Every piece is designed to age beautifully and to bring a sense of calm to your space. Complement your interior with natural wood accessories, soft wool cushions, and pure linen accents.
+				</p>
+				<a href="{{ path('app_shop_product_category') }}" class="text-link d-inline-block">View Product Categories</a>
+			</div>
+		</div>
+	</section>
+
+
+	<section class="category-container py-5 px-md-5">
+		{% set categories = [
+    {'id': 2,'title': 'Shop Tables', 'image': 'Tables_Landing.jpg'},
+    {'id': 1,'title': 'Shop Seating', 'image': 'Seating_Landing.jpg'},
+    {'id': 4,'title': 'Shop Storage', 'image': 'Storage_Landing.jpg'},
+    {'id': 3,'title': 'Shop Accessories', 'image': 'Accessoirs_Landing.jpg'}
+  ] %}
+		{% set currentCategory = currentCategory|default(null) %}
+		<div class="category-grid">
+			{% for cat in categories %}
+				<div class="category-card">
+					<img src="{{ asset('images/layout/' ~ cat.image) }}" alt="{{ cat.title }}">
+					<a href="{{ path('app_shop_product_index', { category: cat.id }) }}" class="category-link
+														                {% if currentCategory == cat.id %}
+														                    text-accent
+														                {% else %}
+														                    {% if loop.index is odd %}
+														                        text-accent
+														                    {% else %}
+														                        text-primary
+														                    {% endif %}
+														                {% endif %}">
+						{{ cat.title }}
+					</a>
+				</div>
+			{% endfor %}
+		</div>
+	</section>
+
+
+	<section class="bg-neutral py-5">
+		<div class="container text-start">
+			<h3 class="fw-bold mb-3">About möbelwerk.</h3>
+			<p style="max-width: 650px; text-align: justify;">
+				Based in an old mill building near Gmunden, Möbelwerk is shaped by its surroundings. The region’s long tradition of craftsmanship and its quiet natural beauty inspire everything we do — from material choices to minimalist silhouettes. We create furniture for modern alpine homes and all those who appreciate honest design.
+			</p>
+			<a href="{{ path('app_contact') }}" class="text-link d-inline-block mt-2">Contact Us</a>
+		</div>
+	</section>
+
+
+	{% block javascripts %}
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+const navbar = document.getElementById("mainNavbar");
+window.addEventListener("scroll", function () {
+if (window.scrollY > 50) {
+navbar.classList.add("shrink");
+} else {
+navbar.classList.remove("shrink");
+}
+});
+});
+		</script>
+	{% endblock %}
+
+	{% include 'shop/partials/footer.html.twig' %}
+{% endblock %}

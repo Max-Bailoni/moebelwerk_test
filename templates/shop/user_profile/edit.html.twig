@@ -1,0 +1,114 @@
+{% extends "shop/base.html.twig" %}
+
+{% block title %}Edit profile | Möbelwerk
+{% endblock %}
+
+{% block body %}
+	{% if is_granted('ROLE_ADMIN') %}
+		{% include 'admin/partials/navbar.html.twig' %}
+	{% else %}
+		{% include 'shop/partials/navbar.html.twig' %}
+	{% endif %}
+	<div class="top-header-edit">
+		<h1>Edit your profile</h1>
+	</div>
+	<div class="page-content">
+
+		{{form_errors(form)}}
+
+		{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+		{# attribute novalidate stops validation by the browser; our error messages get displayed. #}
+
+
+		<h3 class="mt-5 mb-3">Your personal data</h3>
+		<div class="form-group{% if form.firstName.vars.errors|length > 0 %} has-error{% endif %}">
+			{{ form_label(form.firstName, 'first name') }}
+			{{ form_widget(form.firstName, { 'attr': {'class': 'form-input' ~ (form.firstName.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+			{% if form.firstName.vars.errors|length > 0 %}
+				<div class="error-message">{{ form_errors(form.firstName) }}</div>
+			{% endif %}
+		</div>
+
+		<div class="form-group{% if form.lastName.vars.errors|length > 0 %} has-error{% endif %}">
+			{{ form_label(form.lastName, 'last name') }}
+			{{ form_widget(form.lastName, { 'attr': {'class': 'form-input' ~ (form.lastName.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+			{% if form.lastName.vars.errors|length > 0 %}
+				<div class="error-message">{{ form_errors(form.lastName) }}</div>
+			{% endif %}
+		</div>
+
+		<div class="form-group{% if form.dateOfBirth.vars.errors|length > 0 %} has-error{% endif %}">
+			{{ form_label(form.dateOfBirth, 'date of birth') }}
+			{{ form_widget(form.dateOfBirth, { 'attr': {'class': 'form-input' ~ (form.dateOfBirth.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+			{% if form.dateOfBirth.vars.errors|length > 0 %}
+				<div class="error-message">{{ form_errors(form.dateOfBirth) }}</div>
+			{% endif %}
+		</div>
+
+		<div class="form-group{% if form.phoneNumber.vars.errors|length > 0 %} has-error{% endif %}">
+			{{ form_label(form.phoneNumber, 'phone number') }}
+			{{ form_widget(form.phoneNumber, { 'attr': {'class': 'form-input' ~ (form.phoneNumber.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+			{% if form.phoneNumber.vars.errors|length > 0 %}
+				<div class="error-message">{{ form_errors(form.phoneNumber) }}</div>
+			{% endif %}
+		</div>
+
+
+		<h3 class="mt-5 mb-3">Your login data</h3>
+		<div class="form-group{% if form.email.vars.errors|length > 0 %} has-error{% endif %}">
+			{{ form_label(form.email, 'e-mail') }}
+			{{ form_widget(form.email, { 'attr': {'class': 'form-input' ~ (form.email.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+			{% if form.email.vars.errors|length > 0 %}
+				<div class="error-message">{{ form_errors(form.email) }}</div>
+			{% endif %}
+		</div>
+
+		<div class="form-group{% if form.plainPassword.vars.errors|length > 0 %} has-error{% endif %}">
+			{{ form_label(form.plainPassword, 'password') }}
+			{{ form_widget(form.plainPassword, { 'attr': {'class': 'form-input' ~ (form.plainPassword.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+			{% if form.plainPassword.vars.errors|length > 0 %}
+				<div class="error-message">{{ form_errors(form.plainPassword) }}</div>
+			{% endif %}
+		</div>
+
+
+		<h3 class="mt-5 mb-3">Your address</h3>
+
+		<div class="form-group">
+			{{ form_label(form.address.street, 'street *') }}
+			{{ form_widget(form.address.street, { 'attr': {'class': 'form-input'} }) }}
+		</div>
+		<div class="form-group">
+			{{ form_label(form.address.zipCode, 'zip code *') }}
+			{{ form_widget(form.address.zipCode, { 'attr': {'class': 'form-input'} }) }}
+		</div>
+		<div class="form-group">
+			{{ form_label(form.address.city, 'city *') }}
+			{{ form_widget(form.address.city, { 'attr': {'class': 'form-input'} }) }}
+		</div>
+		<div class="form-group">
+			{{ form_label(form.address.country, 'country *') }}
+			{{ form_widget(form.address.country, { 'attr': {'class': 'form-input'} }) }}
+		</div>
+
+		{# No isPrimary-Feld needed, will be set automatically via the controller #}
+
+
+		<div class="button-group mt-3">
+			<button type="submit" class="btn-conversion">Save changes</button>
+
+
+			{{ form_end(form) }}
+
+
+			<form method="post" action="{{ path('app_user_profile_delete') }}" onsubmit="return confirm('Are you sure you want to delete your profile? This cannot be undone.');">
+				<input type="hidden" name="_token" value="{{ csrf_token('delete-profile') }}">
+				<button class="btn-auth-danger" type="submit">Delete profile</button>
+			</form>
+		</div>
+
+
+	</div>
+	{% include 'shop/partials/footer.html.twig' %}
+
+{% endblock %}

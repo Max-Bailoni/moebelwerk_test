@@ -1,0 +1,78 @@
+{% extends "shop/base.html.twig" %}
+
+{% block title %}Profile | Möbelwerk
+{% endblock %}
+
+{% block body %}
+	{% if is_granted('ROLE_ADMIN') %}
+		{% include 'admin/partials/navbar.html.twig' %}
+	{% else %}
+		{% include 'shop/partials/navbar.html.twig' %}
+	{% endif %}
+
+	<div class="top-header-show">
+		<h1>Your Profile</h1>
+	</div>
+	<div class="page-content">
+
+
+		{% for label, messages in app.flashes %}
+			{% for message in messages %}
+				<div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+					{{ message }}
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+				</div>
+			{% endfor %}
+		{% endfor %}
+
+		<h3 class="mt-5 mb-3">Your personal data</h3>
+		<p>
+			<strong>Name:</strong>
+			{{ user.firstName }}
+			{{ user.lastName }}</p>
+		<p>
+			<strong>Date of birth:</strong>
+			{{ user.dateOfBirth|date('d.m.Y') }}</p>
+		<p>
+			<strong>Phone:</strong>
+			{{ user.phoneNumber }}</p>
+
+		<h3 class="mt-5 mb-3">Your login data</h3>
+		<p>
+			<strong>Email:</strong>
+			{{ user.email }}</p>
+		<p>
+			<strong>Password:</strong>
+			***************</p>
+
+		{% if address %}
+			<h3 class="mt-5 mb-3">Your address</h3>
+
+			<p>
+				{{ address.street }}<br>
+				{{ address.zipCode }}
+				{{ address.city }}<br>
+				{{ address.country }}<br>
+			</p>
+		{% else %}
+			<p>
+				<em>No address provided.</em>
+			</p>
+		{% endif %}
+
+		<div class="button-group mt-5" style="display:flex; gap: 10px;">
+			<a href="{{ path('app_user_profile_edit') }}" class="btn-auth">Edit profile</a>
+
+			<form method="post" action="{{ path('app_user_profile_delete') }}" onsubmit="return confirm('Are you sure you want to delete your profile? This cannot be undone.');" style="margin:0;">
+				<input type="hidden" name="_token" value="{{ csrf_token('delete-profile') }}">
+				<button class="btn-auth-danger" type="submit">Delete profile</button>
+			</form>
+		</div>
+
+
+	</div>
+
+
+	{% include 'shop/partials/footer.html.twig' %}
+
+{% endblock %}

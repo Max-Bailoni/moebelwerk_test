@@ -1,0 +1,31 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Edit discounts | Admin Dashboard | Möbelwerk{% endblock %}
+
+{% block body %}
+
+{% include 'admin/partials/navbar.html.twig' %}
+
+<div class="d-flex">
+
+{% include 'admin/partials/sidebar.html.twig' %}
+
+<main class="flex-grow-1 p-4">
+
+<div class="container py-4">
+<h1>Edit product material</h1>
+
+<a class="btn btn-outline-secondary btn-sm mb-5" href="{{ path('app_material_index') }}">back to all materials</a>
+
+
+{{ include("admin/material/_form.html.twig", { button_label: "Save changes" }) }}
+
+</div>
+
+</main>
+
+</div>
+
+
+{% include 'admin/partials/footer.html.twig' %}
+{% endblock %}

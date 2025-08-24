@@ -1,0 +1,100 @@
+{% extends 'registration/base.html.twig' %}
+
+{% block title %}Register now | Möbelwerk
+{% endblock %}
+
+
+{% block body %}
+
+	{% include "registration/partials/registration_navbar.html.twig" %}
+
+	<div
+		class="grid-auth">
+
+		<!-- LEFT SIDE: IMAGE -->
+		<div class="grid-auth-item image-section"></div>
+
+		<!-- RIGHT SIDE: REGISTRATION FORM -->
+		<div class="grid-auth-item form-section">
+			<h1>Create your Möbelwerk account</h1>
+			<p class="form-intro">Sign up now to explore our handcrafted furniture and timeless home accessories – tailored to your taste.</p>
+
+			{{ form_errors(registrationForm) }}
+
+			{{ form_start(registrationForm, {'attr': {'novalidate': 'novalidate'}}) }}
+			{# attribute novalidate stops validation by the browser; our error messages get displayed. #}
+
+			<div class="form-group{% if registrationForm.first_name.vars.errors|length > 0 %} has-error{% endif %}">
+				{{ form_label(registrationForm.first_name, 'first name') }}
+				{{ form_widget(registrationForm.first_name, { 'attr': {'class': 'form-input' ~ (registrationForm.first_name.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+				{% if registrationForm.first_name.vars.errors|length > 0 %}
+					<div class="error-message">{{ form_errors(registrationForm.first_name) }}</div>
+				{% endif %}
+			</div>
+
+			<div class="form-group{% if registrationForm.last_name.vars.errors|length > 0 %} has-error{% endif %}">
+				{{ form_label(registrationForm.last_name, 'last name') }}
+				{{ form_widget(registrationForm.last_name, { 'attr': {'class': 'form-input' ~ (registrationForm.last_name.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+				{% if registrationForm.last_name.vars.errors|length > 0 %}
+					<div class="error-message">{{ form_errors(registrationForm.last_name) }}</div>
+				{% endif %}
+			</div>
+
+			<div class="form-group{% if registrationForm.date_of_birth.vars.errors|length > 0 %} has-error{% endif %}">
+				{{ form_label(registrationForm.date_of_birth, 'date of birth') }}
+				{{ form_widget(registrationForm.date_of_birth, { 'attr': {'class': 'form-input' ~ (registrationForm.date_of_birth.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+				{% if registrationForm.date_of_birth.vars.errors|length > 0 %}
+					<div class="error-message">{{ form_errors(registrationForm.date_of_birth) }}</div>
+				{% endif %}
+			</div>
+
+			<div class="form-group{% if registrationForm.phone_number.vars.errors|length > 0 %} has-error{% endif %}">
+				{{ form_label(registrationForm.phone_number, 'phone number') }}
+				{{ form_widget(registrationForm.phone_number, { 'attr': {'class': 'form-input' ~ (registrationForm.phone_number.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+				{% if registrationForm.phone_number.vars.errors|length > 0 %}
+					<div class="error-message">{{ form_errors(registrationForm.phone_number) }}</div>
+				{% endif %}
+			</div>
+
+			<div class="form-group{% if registrationForm.email.vars.errors|length > 0 %} has-error{% endif %}">
+				{{ form_label(registrationForm.email, 'e-mail') }}
+				{{ form_widget(registrationForm.email, { 'attr': {'class': 'form-input' ~ (registrationForm.email.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+				{% if registrationForm.email.vars.errors|length > 0 %}
+					<div class="error-message">{{ form_errors(registrationForm.email) }}</div>
+				{% endif %}
+			</div>
+
+			<div class="form-group{% if registrationForm.plainPassword.vars.errors|length > 0 %} has-error{% endif %}">
+				{{ form_label(registrationForm.plainPassword, 'password') }}
+				{{ form_widget(registrationForm.plainPassword, { 'attr': {'class': 'form-input' ~ (registrationForm.plainPassword.vars.errors|length > 0 ? ' is-invalid' : '')} }) }}
+				{% if registrationForm.plainPassword.vars.errors|length > 0 %}
+					<div class="error-message">{{ form_errors(registrationForm.plainPassword) }}</div>
+				{% endif %}
+			</div>
+
+			<div class="form-group checkbox-group{% if registrationForm.agreeTerms.vars.errors|length > 0 %} has-error{% endif %}">
+				{{ form_widget(registrationForm.agreeTerms, { 'attr': { 'class': 'form-checkbox' } }) }}
+				{{ form_label(registrationForm.agreeTerms, 'agree to terms') }}
+				{% if registrationForm.agreeTerms.vars.errors|length > 0 %}
+					<div class="error-message">{{ form_errors(registrationForm.agreeTerms) }}</div>
+				{% endif %}
+			</div>
+
+			{# <p class="form-hint optional-fields">* Optional fields</p> #}
+
+			<div class="mt-4">
+				<button type="submit" class="btn-auth">Register now</button>
+			</div>
+
+			{{ form_end(registrationForm) }}
+
+			{# <div class="mt-4">
+																						Already a member?
+																						<a href="{{ path('app_login') }}" class="text-link">Log in now</a>
+																					</div> #}
+		</div>
+	</div>
+
+	{% include "registration/partials/registration_footer.html.twig" %}
+
+{% endblock %}

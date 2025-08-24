@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %} {% block body %} {% if app.request.pathinfo ==
+'/' %}
+<h2>Project CRUD Links</h2>
+<ul>
+    <li>
+        <a href="{{ path('app_product_index') }}">Products</a>
+    </li>
+    <li>
+        <a href="{{ path('app_category_index') }}">Categories</a>
+    </li>
+    <li>
+        <a href="{{ path('app_material_index') }}">Materials</a>
+    </li>
+    <li>
+        <a href="{{ path('app_discount_index') }}">Discounts</a>
+    </li>
+
+    {% if is_granted("IS_AUTHENTICATED_FULLY") %}
+    <li>
+        <a href="{{ path('app_logout') }}">Logout</a>
+    </li>
+    {% else %}
+    <li>
+        <a href="{{ path('app_register') }}">Register</a>
+    </li>
+    <li>
+        <a href="{{ path('app_login') }}">Login</a>
+    </li>
+    {% endif %}
+</ul>
+
+<h2>Button types</h2>
+
+<div c></div>
+
+<button class="btn-conversion">Button 1</button>
+<p class="mt-3">
+    BTN-CONVERSION > primary use: leads user to conversion = buying products;
+    but can also be used for other important actions e.g. contacting the
+    company, newsletter subcription
+</p>
+
+<button class="btn-auth">Button 2</button>
+<p class="mt-3">
+    BTN AUTHENTICATION > primary use: leading user/admin to login/register or
+    editing
+</p>
+
+<button class="btn-info">Button 3</button>
+<p class="mt-3">
+    BTN INFO > primary use: leading user to more information about products but
+    could also be used to lead the user to other ontop-information
+</p>
+
+<a href="#" class="text-link">Textlink</a>
+<p class="mt-3">
+    TEXT-LINK > primary use: leading user to more information which is "less"
+    important
+</p>
+
+{% endif %} {% endblock %}

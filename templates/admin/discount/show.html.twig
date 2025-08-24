@@ -1,0 +1,61 @@
+{# NOT NEEDED? #}
+
+
+
+{# {% extends 'admin/base.html.twig' %} 
+
+{% block title %}Discount{% endblock %} 
+{%block body %}
+
+
+<h1>Discount</h1>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <th>Id</th>
+            <td>{{ discount.id }}</td>
+        </tr>
+        <tr>
+            <th>Type</th>
+            <td>{{ discount.type.value }}</td>
+        </tr>
+        <tr>
+            <th>Value</th>
+            <td>{{ discount.value }}</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>{{ discount.description }}</td>
+        </tr>
+        <tr>
+            <th>CreatedAt</th>
+            <td>
+                {{ discount.createdAt ? discount.createdAt|date('Y-m-d H:i:s') : '' }}
+            </td>
+        </tr>
+        <tr>
+            <th>ExpiresAt</th>
+            <td>
+                {{ discount.expiresAt ? discount.expiresAt|date('Y-m-d H:i:s') : '' }}
+            </td>
+        </tr>
+        <tr>
+            <th>StartsAt</th>
+            <td>
+                {{ discount.startsAt ? discount.startsAt|date('Y-m-d H:i:s') : '' }}
+            </td>
+        </tr>
+        <tr>
+            <th>IsActive</th>
+            <td>{{ discount.isActive ? "Yes" : "No" }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<a href="{{ path('app_discount_index') }}">back to list</a>
+
+<a href="{{ path('app_discount_edit', { id: discount.id }) }}">edit</a>
+
+{{ include("admin/discount/_delete_form.html.twig") }}
+{% endblock %} #}

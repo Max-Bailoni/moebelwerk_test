@@ -1,0 +1,167 @@
+{# lists all products as cards or grids #}
+{# shop/home.html.twig #}
+{% extends 'shop/base.html.twig' %}
+	{% block title %}
+Welcome to Möbelwerk
+{% endblock %}
+
+	{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="{{ asset('css/shared.css') }}"> <link rel="stylesheet" href="{{ asset('css/shop.css') }}?v=123">
+{% endblock %}
+
+{% block body %}
+
+	{% include 'shop/partials/infobar.html.twig' %}
+	{% if is_granted('ROLE_ADMIN') %}
+		{% include 'admin/partials/navbar.html.twig' %}
+	{% else %}
+		{% include 'shop/partials/navbar.html.twig' %}
+	{% endif %}
+
+
+	<section class="bg-neutral-alt py-5">
+		<div class="container">
+			<h6 class="mb-3 text-uppercase text-start">Designed for Everyday Living</h6>
+			<p class="mb-0 text-start" style="max-width: 600px; text-align: justify;">
+				From dining tables and benches to sideboards and bed frames — Möbelwerk offers furniture that balances simplicity with soul. Every piece is designed to age beautifully and to bring a sense of calm to your space. Complement your interior with natural wood accessories, soft wool cushions, and pure linen accents.
+			</p>
+		</div>
+	</section>
+
+
+	<section class="container py-4">
+		<div class="d-flex justify-content-center align-items-center gap-2 mb-5">
+			<form
+				method="get" action="{{ path('app_shop_product_index') }}" class="shop-filters d-flex gap-2 flex-wrap mb-4">
+
+				<!-- Category -->
+				<div class="d-flex gap-2 flex-wrap mb-4">
+
+					<a href="{{ path('app_shop_product_index') }}" class="category-btn {{ not currentCategory ? 'active' : '' }}">
+						All
+					</a>
+
+
+					<a href="{{ path('app_shop_product_index', { category: 2 }) }}" class="category-btn {{ currentCategory == 2 ? 'active' : '' }}">
+						Tables
+					</a>
+
+
+					<a href="{{ path('app_shop_product_index', { category: 1 }) }}" class="category-btn {{ currentCategory == 1 ? 'active' : '' }}">
+						Seating
+					</a>
+
+
+					<a href="{{ path('app_shop_product_index', { category: 3 }) }}" class="category-btn {{ currentCategory == 3 ? 'active' : '' }}">
+						Accessories
+					</a>
+
+
+					<a href="{{ path('app_shop_product_index', { category: 4 }) }}" class="category-btn {{ currentCategory == 4 ? 'active' : '' }}">
+						Storage
+					</a>
+				</div>
+
+				<!-- Sort -->
+				<div class="sort-search">
+					<select name="sort">
+						<option value="">Sort by</option>
+						<option value="name_asc" {{ currentSort == 'name_asc' ? 'selected' }}>Name A-Z</option>
+						<option value="name_desc" {{ currentSort == 'name_desc' ? 'selected' }}>Name Z-A</option>
+						<option value="price_asc" {{ currentSort == 'price_asc' ? 'selected' }}>Price Low-High</option>
+						<option value="price_desc" {{ currentSort == 'price_desc' ? 'selected' }}>Price High-Low</option>
+					</select>
+
+					<!-- Search -->
+					<input class="searchInput" type="text" name="q" placeholder="Search..." value="{{ currentSearch }}">
+				</div>
+				<div class="sort-search-buttons">
+					<button type="submit" class=" btn-apply">Apply</button>
+					<a href="{{ path('app_shop_product_index') }}" class="btn-reset">Reset</a>
+				</div>
+			</form>
+
+		</div>
+		<section class="products-container py-4">
+			<div class="products-grid row justify-content-center g-5">
+				{% for product in products %}
+					<div class="col-12 col-sm-6 col-md-4 col-lg-3">
+						<div class="product-card d-flex flex-column h-100">
+
+
+							<div class="product-image-wrapper position-relative">
+								<img src="{{ asset('images/product/' ~ product.image) }}" class="card-img-top rounded-0" alt="{{ product.name }}" onerror="this.src='{{ asset('images/product/default.jpg') }}'">
+
+								{% if not is_granted('ROLE_ADMIN') %}
+									<form action="{{ path('cart_add', {id: product.id}) }}" method="post" class="add-to-cart-form" style="display:inline;">
+										<button type="submit" class="btn add-btn position-absolute top-0 end-0 m-2 rounded-circle p-0" title="Add to cart" data-product-id="{{ product.id }}">
+											<i class="bi bi-plus-lg fs-7"></i>
+										</button>
+									</form>
+								{% endif %}
+
+								<div class="position-absolute" style="bottom: 15px; right: 15px;">
+									<a href="{{ path('app_shop_product_show', {id: product.id}) }}" class="btn btn-light btn-sm rounded-pill">DETAILS</a>
+								</div>
+							</div>
+
+
+							<div class="card-body px-2 py-2">
+								<h6 class="product-name mb-1 fw-normal pb-2">{{ product.name }}</h6>
+								<p class="product-price mb-0 fw-bold {% if product.discount %}text-decoration-line-through text-muted{% endif %}">
+									{{ product.price|number_format(2, ',', '.') }}€
+								</p>
+
+								{% if product.discount %}
+									{% set discountedPrice = product.price - product.discount.value %}
+									<p class="product-price mb-0 fw-bold text-danger">
+										{{ discountedPrice|number_format(2, ',', '.') }}€
+									</p>
+								{% endif %}
+							</div>
+
+						</div>
+					</div>
+				{% endfor %}
+
+			</div>
+		</section>
+	</div>
+</section>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+const cartQuantityBadge = document.querySelector('.cart-quantity-badge');
+
+document.querySelectorAll('.add-to-cart-form').forEach(form => {
+form.addEventListener('submit', function (e) {
+e.preventDefault(); // Evita recarga
+
+fetch(this.action, {
+method: 'POST',
+headers: {
+"X-Requested-With": "XMLHttpRequest",
+"Content-Type": "application/x-www-form-urlencoded"
+},
+body: new URLSearchParams(new FormData(this))
+}).then(res => res.json()).then(data => {
+if (data.success) {
+if (cartQuantityBadge) {
+let currentQty = parseInt(cartQuantityBadge.innerText) || 0;
+
+if (data.totalQuantity !== undefined) {
+cartQuantityBadge.innerText = data.totalQuantity;
+} else {
+cartQuantityBadge.innerText = currentQty + 1;
+} cartQuantityBadge.style.display = 'inline-block';
+}
+} else {
+console.error(data.error || 'Error al agregar al carrito');
+}
+}).catch(err => console.error(err));
+});
+});
+});
+</script>
+{% include 'shop/partials/footer.html.twig' %}{% endblock %}

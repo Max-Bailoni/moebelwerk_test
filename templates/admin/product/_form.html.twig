@@ -1,0 +1,31 @@
+  {% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+
+{{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+
+
+{{ form_row(form.name) }}
+{{ form_row(form.color) }}
+{{ form_row(form.category) }}
+{{ form_row(form.material) }}
+{{ form_row(form.description) }}
+{{ form_row(form.price) }}
+{{ form_row(form.stock) }}
+{{ form_row(form.width) }}
+{{ form_row(form.depth) }}
+{{ form_row(form.height) }}
+{{ form_row(form.available, { 'label': 'Product visibility ', 'placeholder': 'Select visibility' }) }}
+{{ form_row(form.discount) }}
+
+{# Here we show the current image with small size #}
+{% if form.vars.data.image %}
+	<img src="{{ asset('images/product/' ~ form.vars.data.image) }}" alt="Current image" style="max-width: 80px; max-height: 80px; margin-bottom: 10px;"/>
+{% endif %}
+
+
+{# Here only the input to upload/update the image, no duplicate image #}
+{{ form_row(form.imageFile) }}
+
+<button class="btn btn-success mt-5">{{ button_label|default('Save changes') }}</button>
+
+{{ form_end(form) }}

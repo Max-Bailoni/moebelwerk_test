@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/user.css') }}">
+
+{% endblock %}
+
+{% block title %}Account banned | Möbelwerk{% endblock %}
+
+{% block body %}
+
+<nav class="nav-auth">
+    <img src="{{ asset('images/logo/logo_black.png') }}" alt="logo_black">
+</nav>
+
+
+
+    <div class="banned-content">
+        <h1 >Your Account Has Been Suspended</h1>
+        <p>
+            We’re sorry, but your account has been temporarily or permanently disabled due to a violation of our terms of service.
+        </p>
+        <p>
+            If you believe this was a mistake or you would like to appeal the suspension, 
+            please contact our support team. Our team will review your case and get back to you as soon as possible.
+        </p>
+    
+
+        <h3 class="mt-5">Contact our support team</h3>
+        <div class="banned-contact-item">
+             <div class="banned-contact-icon"><i class="bi bi-envelope-at"></i></div>
+             <div class="banned-contact-info">
+            <a class="text-link-sm" href="mailto:support@möbelwerk.at">support@möbelwerk.at</a>
+        </div>
+    
+    </div>
+    </div>
+</div>
+
+
+
+{% include "login/partials/login_footer.html.twig" %}
+
+{% endblock %}
+
+

@@ -1,0 +1,82 @@
+{% extends 'home.html.twig' %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="{{ asset('styles/shop.css') }}">
+{% endblock %}
+
+{% block body %}
+	<nav id="mainNavbar" class="nav-shop navbar navbar-expand-lg transition px-4">
+		<div class="container-fluid d-flex flex-wrap align-items-center justify-content-between">
+
+			<a href="{{ path('app_shop') }}">
+				<img src="{{ asset('images/logo/logo_black.png') }}" alt="Möbelwerk Logo" style="height: 40px;">
+			</a>
+
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+
+				<div id="navbarLinks" class="d-flex align-items-center gap-5 me-5">
+					<a href="{{ path('app_shop_product_index') }}" class="nav-link">Products</a>
+					<a href="{{ path('app_contact') }}" class="nav-link">Contact</a>
+				</div>
+
+				<div id="navbarIcons" class="d-flex align-items-center gap-3 me-4 ms-5">
+					<a href="#" id="searchToggle" class="icon-link text-dark" title="Search" onclick="event.preventDefault(); toggleSearchBar();">
+						<i class="bi bi-search fs-5"></i>
+					</a>
+
+					<form id="searchForm" action="{{ path('app_shop_product_index') }}" method="GET" class="d-none ms-2">
+						<input type="text" name="q" class="form-control w-auto" placeholder="Search..." value="{{ app.request.get('q') }}">
+					</form>
+
+					<a href="{{ path('app_user_profile') }}" class="icon-link text-dark" title="Profile">
+						<i class="bi bi-person fs-5"></i>
+					</a>
+
+					<a href="{{ path('cart_index') }}" class="icon-link text-dark position-relative" title="Cart">
+						<i class="bi bi-cart fs-5"></i>
+						<span class="cart-quantity-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-accent" style="{{ cartQuantity > 0 ? '' : 'display:none;' }}">
+							{{ cartQuantity }}
+							<span class="visually-hidden">items in cart</span>
+						</span>
+					</a>
+				</div>
+
+				<form action="{{ path('app_logout') }}" method="post" class="m-0">
+					<button type="submit" id="LogOut" class="btn btn-auth bg-white px-4 py-1 rounded-pill border">
+						Log Out
+					</button>
+				</form>
+
+			</div>
+		</div>
+	</nav>
+
+
+	{% block javascripts %}
+		<script>
+			function toggleSearchBar() {
+const form = document.getElementById('searchForm');
+if (form.classList.contains('d-none')) {
+form.classList.remove('d-none');
+form.querySelector('input').focus();
+} else {
+form.classList.add('d-none');
+}
+}
+
+document.addEventListener("scroll", function () {
+const navbar = document.getElementById("mainNavbar");
+if (window.scrollY > 30) {
+navbar.classList.add("shrink");
+} else {
+navbar.classList.remove("shrink");
+}
+});
+		</script>
+	{% endblock %}
+{% endblock %}

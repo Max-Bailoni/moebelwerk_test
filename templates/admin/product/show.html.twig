@@ -1,0 +1,117 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Product details | Admin Dashboard | Möbelwerk{% endblock %}
+
+
+{% block body %}
+
+{% include 'admin/partials/navbar.html.twig' %}
+
+<div class="d-flex">
+
+{% include 'admin/partials/sidebar.html.twig' %}
+
+<main class="flex-grow-1 p-4">
+
+<div class="container py-4">
+	<h1>{{ product.name }}</h1>
+
+	<a class="btn btn-outline-secondary btn-sm mb-5" href="{{ path('app_product_index') }}">back to all products</a>
+
+
+	{% for label, messages in app.flashes %}
+		{% for message in messages %}
+			<div class="alert alert-{{ label }}">
+				{{ message }}
+			</div>
+		{% endfor %}
+	{% endfor %}
+
+
+	<table class="table">
+		<tbody>
+			<tr>
+				<th>Product Image</th>
+				<td style="text-align: left">
+					{% if product.image %}
+						<img src="{{ asset('images/product/' ~ product.image) }}" alt="Image of {{ product.name }}" style="max-width: 100px; max-height: 100px; margin: 5px"/>
+					{% else %}
+						No image uploaded
+					{% endif %}
+				</td>
+			</tr>
+			<tr>
+				<th>Description</th>
+				<td>{{ product.description }}</td>
+			</tr>
+			<tr>
+				<th>Color</th>
+				<td>{{ product.color.value }}</td>
+			</tr>
+			{# <tr>
+				<th>Material</th>
+				<td>{{ product.material.value }}</td>
+			</tr>
+			<tr>
+				<th>Category</th>
+				<td>{{ product.category.value }}</td>
+			</tr> #}
+			<tr>
+				<th>Price</th>
+				<td>{{ product.price|number_format(2, '.', ',') }}&nbsp;€</td>
+			</tr>
+			<tr>
+				<th>Stock</th>
+				<td>{{ product.stock }}</td>
+			</tr>
+			<tr>
+				<th>Width</th>
+				<td>{{ product.width }}cm</td>
+			</tr>
+			<tr>
+				<th>Depth</th>
+				<td>{{ product.depth }}cm</td>
+			</tr>
+			<tr>
+				<th>Height</th>
+				<td>{{ product.height }}cm</td>
+			</tr>
+			<tr>
+				<th>Product visibility</th>
+				<td>{{ product.available ? 'Visible in shop' : 'Not visible in shop' }}</td>
+			</tr>
+			<tr>
+				<th>CreatedAt</th>
+				<td>
+					{{ product.createdAt ? product.createdAt|date('Y-m-d H:i:s') : '' }}
+				</td>
+			</tr>
+			
+		</tbody>
+	</table>
+
+<div class="d-flex gap-2 mt-5 mb-5">
+	<a class="btn btn-warning btn-sm"href="{{ path('app_product_edit', { id: product.id }) }}">edit</a>
+
+	{# With this button you can go the the Cart Page and see all updated, place it
+					where you like the most :) #}
+
+	{# <a href="{{ path('cart_add', { id: product.id }) }}" class="btn btn-success" style="margin-top: 1rem">
+		Add to Cart
+	</a> #}
+
+	{{ include("admin/product/_delete_form.html.twig") }}
+</div>
+
+
+	</div>
+
+</main>
+
+</div>
+
+
+{% include 'admin/partials/footer.html.twig' %}
+
+
+{% endblock %}

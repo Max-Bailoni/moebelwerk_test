@@ -1,0 +1,25 @@
+{# shows all questions + answers to a product #}
+<div class="questions-container">
+	{% if questions is empty %}
+		<p>No questions yet. Be the first to ask!</p>
+	{% else %}
+		<ul class="question-list">
+			{% for question in questions %}
+				<li class="question-item">
+					<strong>{{ question.user.firstName ~ ' ' ~ question.user.lastName }}</strong>
+					–
+					{{ question.createdAt|date('d.m.Y H:i') }}
+					<p>{{ question.message }}</p>
+
+
+					{% if question.answer is defined and question.answer %}
+						<div class="answer">
+							<strong>Möbelwerk reply:</strong>
+							<p>{{ question.answer }}</p>
+						</div>
+					{% endif %}
+				</li>
+			{% endfor %}
+		</ul>
+	{% endif %}
+</div>

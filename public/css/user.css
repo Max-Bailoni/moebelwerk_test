@@ -1,0 +1,172 @@
+/* ---- BANNED LANDINGPAGE ----- */
+
+.banned-content {
+    margin: 5em;
+    text-align: center;
+}
+
+.banned-contact-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1em;
+    margin-top: 1.5em;
+}
+
+/* Icon-Styling */
+.banned-contact-icon {
+    background-color: var(--accent);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    font-size: 1.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 5px 5px 9px -6px var(--dark);
+    margin-bottom: 0.5em;
+    flex-shrink: 0;
+}
+
+/* text styling */
+.banned-contact-info {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ---- USER PROFILE ---- */
+
+.top-header-show {
+    background-color: var(--primary) !important;
+    padding: 1.5em 1.5em 1.5em 3em;
+}
+
+.top-header-edit {
+    background-color: var(--accent) !important;
+    padding: 1.5em 1.5em 1.5em 3em;
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.button-group form {
+    margin: 0;
+    display: flex;
+}
+
+/* ---- LOGIN & REGISTRATION body ---- */
+
+.grid-auth {
+    display: grid;
+    grid-template-columns: 1fr;
+    text-align: center;
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+.grid-auth-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Left column: image */
+.grid-auth-item.image-section {
+    background-image: url("/images/layout/login_hero.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 250px;
+    height: 100%;
+}
+
+/* Right column: form */
+.grid-auth-item.form-section {
+    height: 100vh; /* same height as image */
+    overflow-y: auto; /* enable vertical scroll */
+    padding: 2em 1em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* align top, so form starts at top */
+}
+
+.grid-auth-item form {
+    max-width: 40ch; /* matches paragraph width */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ---- LOGIN nav ---- */
+
+.nav-auth {
+    background-color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.nav-auth img {
+    margin: 1em;
+    display: inline-block;
+    height: 40px;
+}
+
+.nav-auth div {
+    margin: 1em;
+}
+
+/* ---- LOGIN footer ---- */
+
+.footer-login {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--dark);
+    padding: 2em 1em;
+    background-color: var(--accent);
+}
+
+/* ---- LOGIN error messages ---- */
+
+.input-error {
+    border: 2px solid var(--contrast);
+    background-color: #fff0f0;
+}
+
+.label-error {
+    color: var(--contrast);
+}
+
+.error-message {
+    color: var(--contrast);
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* ---- MEDIA QUERIES ---- */
+
+@media (min-width: 650px) {
+    .grid-auth {
+        grid-template-columns: 1fr 1fr;
+        gap: 3em;
+        height: 100vh;
+    }
+
+    .grid-auth-item.image-section,
+    .grid-auth-item.form-section {
+        height: 100vh;
+    }
+
+    .grid-auth-item.image-section {
+        background-size: 110%; /* zoom in to eliminate footer gap */
+    }
+}

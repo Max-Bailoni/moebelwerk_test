@@ -1,0 +1,20 @@
+<div class="reviews-container">
+	{% if reviews is empty %}
+		<p class="no-reviews">No reviews yet. Be the first to review this product!</p>
+	{% else %}
+		<ul class="review-list">
+			{% for review in reviews %}
+				<li class="review-item">
+					<div class="review-header">
+						<strong class="review-user">{{ review.user.firstName }}
+							{{ review.user.lastName }}</strong>
+						<span class="review-date">{{ review.createdAt|date('d.m.Y H:i') }}</span>
+					</div>
+					<div class="review-rating">Rating:
+						{{ review.rating }}/5</div>
+					<p class="review-message">{{ review.message }}</p>
+				</li>
+			{% endfor %}
+		</ul>
+	{% endif %}
+</div>

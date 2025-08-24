@@ -1,0 +1,143 @@
+.cart-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1em;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+th {
+    background-color: var(--neutral-alt);
+}
+.total-row td {
+    font-weight: bold;
+}
+
+.actions a,
+.quantity-buttons a {
+    text-decoration: none;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin: 0 0.1rem;
+    display: inline-block;
+}
+
+.actions a.remove {
+    background-color: var(--contrast);
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.quantity-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+}
+
+.quantity-buttons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    padding: 0;
+    background-color: white;
+    color: var(--dark);
+    border-radius: 50%;
+    border: 1px solid var(--neutral);
+    line-height: 1;
+}
+
+.quantity-buttons i {
+    font-size: 1rem;
+}
+
+/* number centered from an optical point of view */
+.quantity-buttons > span,
+.quantity-buttons > div {
+    min-width: 24px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.empty-cart {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-top: 3rem;
+}
+
+/* ---- form error messages ---- */
+
+.input-error {
+    border: 2px solid var(--contrast);
+    background-color: #fff0f0;
+}
+
+.label-error {
+    color: var(--contrast);
+}
+
+.error-message {
+    color: var(--contrast);
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* ------- MEDIA QUERRIES -------- */
+
+/* adapting font-size for responsivness */
+@media (min-width: 768px) {
+    td,
+    th {
+        font-size: 1rem;
+    }
+}
+
+/* adapting remove button for responsivness */
+@media (max-width: 600px) {
+    .actions a.remove {
+        font-size: 0;
+        padding: 0.3rem;
+    }
+
+    .actions a.remove i {
+        font-size: 1.2rem; /* Icon bleibt sichtbar */
+    }
+}
+
+/* adapting increase/decrease button for responsivness */
+
+@media (max-width: 500px) {
+    .quantity-buttons a {
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
+    }
+
+    .quantity-buttons i {
+        font-size: 0.8rem;
+    }
+
+    .quantity-buttons > span,
+    .quantity-buttons > div {
+        font-size: 0.85rem;
+        min-width: 20px;
+    }
+}
